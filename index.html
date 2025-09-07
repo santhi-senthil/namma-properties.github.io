@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namma Properties - Tamil Nadu Real Estate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#f97316',
+                        light: '#f3f4f6',
+                        dark: '#1f2937',
+                        tamil: '#8E0000',
+                        tamilLight: '#FF9999'
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .property-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .heart-icon {
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .heart-icon.active {
+            color: #EF4444;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2563eb;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .tamil-bg {
+            background: linear-gradient(135deg, #8E0000 0%, #FF9999 100%);
+        }
+        .tamil-text {
+            color: #8E0000;
+        }
+        .tamil-border {
+            border-color: #8E0000;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-body">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-2xl font-bold tamil-text font-heading">நம்ம<span class="text-primary">Properties</span></h1>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-dark hover:text-primary font-medium">Home</a>
+                <a href="#about" class="nav-link text-dark hover:text-primary font-medium">About Us</a>
+                <a href="#properties" class="nav-link text-dark hover:text-primary font-medium">Properties</a>
+                <a href="#agents" class="nav-link text-dark hover:text-primary font-medium">Agents</a>
+                <a href="#contact" class="nav-link text-dark hover:text-primary font-medium">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">Login</button>
+                <button class="md:hidden text-dark" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white border-t" id="mobile-menu">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#home" class="text-dark hover:text-primary font-medium">Home</a>
+                <a href="#about" class="text-dark hover:text-primary font-medium">About Us</a>
+                <a href="#properties" class="text-dark hover:text-primary font-medium">Properties</a>
+                <a href="#agents" class="text-dark hover:text-primary font-medium">Agents</a>
+                <a href="#contact" class="text-dark hover:text-primary font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="tamil-bg text-white py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h2 class="text-4xl font-bold mb-4 font-heading">Find A House That Suits You</h2>
+                <p class="text-lg mb-6">Looking for your dream home in Tamil Nadu? We're here to help you find a property that matches your lifestyle and needs.</p>
+                <button class="bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-600 transition">Get Started</button>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" 
+                     alt="Modern House" class="rounded-lg shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="container mx-auto px-4 py-12">
+        <div class="bg-white rounded-xl shadow-lg p-6 -mt-20 mx-4">
+            <h3 class="text-2xl font-bold text-center mb-6 font-heading">Search for properties in Tamil Nadu</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        <option>Chennai</option>
+                        <option>Coimbatore</option>
+                        <option>Madurai</option>
+                        <option>Trichy</option>
+                        <option>Salem</option>
+                        <option>Erode</option>
+                        <option>Tirunelveli</option>
+                        <option>Vellore</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Property Type</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        <option>Apartment</option>
+                        <option>Independent House</option>
+                        <option>Villa</option>
+                        <option>Plot</option>
+                        <option>Commercial</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Budget (₹)</label>
+                    <select class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        <option>₹10L - ₹30L</option>
+                        <option>₹30L - ₹50L</option>
+                        <option>₹50L - ₹80L</option>
+                        <option>₹80L - ₹1.2Cr</option>
+                        <option>₹1.2Cr+</option>
+                    </select>
+                </div>
+            </div>
+            <div class="text-center mt-6">
+                <button class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-secondary transition">Search Properties</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Homes -->
+    <section id="properties" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-dark font-heading">Our Popular Properties</h2>
+            <p class="text-gray-600 mt-2">Discover our most sought-after properties across Tamil Nadu</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="properties-container">
+            <!-- Properties will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-light py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <img src="https://images.unsplash.com/photo-1560520031-3a4dc4e9de0c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1073&q=80" 
+                         alt="Real Estate" class="rounded-lg shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold text-dark mb-6 font-heading">Your Trusted Real Estate Partner in Tamil Nadu</h2>
+                    <p class="text-gray-600 mb-4">With decades of experience in the Tamil Nadu real estate market, we understand the unique needs of home buyers in our state. From the bustling streets of Chennai to the serene landscapes of Kodaikanal, we have properties that match every lifestyle.</p>
+                    <p class="text-gray-600">We provide comprehensive real estate services including property search, financing, and seamless purchasing systems. Our team of local experts will guide you through every step of your home buying journey.</p>
+                    <div class="mt-8">
+                        <button class="bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition">Learn More About Us</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Section -->
+    <section id="agents" class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-dark font-heading">Our Expert Agents</h2>
+            <p class="text-gray-600 mt-2">Meet our team of experienced real estate professionals</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" 
+                     alt="Agent" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-dark">Rajesh Kumar</h3>
+                    <p class="text-primary">Chennai Specialist</p>
+                    <p class="text-gray-500 mt-3">10+ years experience in Chennai real estate market</p>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg mt-4 text-sm hover:bg-secondary transition">Contact</button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=688&q=80" 
+                     alt="Agent" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-dark">Priya Venkat</h3>
+                    <p class="text-primary">Coimbatore Specialist</p>
+                    <p class="text-gray-500 mt-3">Expert in residential properties in Coimbatore</p>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg mt-4 text-sm hover:bg-secondary transition">Contact</button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" 
+                     alt="Agent" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-dark">Arun Balaji</h3>
+                    <p class="text-primary">Madurai Specialist</p>
+                    <p class="text-gray-500 mt-3">Knowledgeable in traditional and modern homes in Madurai</p>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg mt-4 text-sm hover:bg-secondary transition">Contact</button>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-md overflow-hidden text-center">
+                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=761&q=80" 
+                     alt="Agent" class="w-full h-56 object-cover">
+                <div class="p-6">
+                    <h3 class="text-xl font-semibold text-dark">Lakshmi Devi</h3>
+                    <p class="text-primary">Luxury Homes Specialist</p>
+                    <p class="text-gray-500 mt-3">Specializing in luxury properties across Tamil Nadu</p>
+                    <button class="bg-primary text-white px-4 py-2 rounded-lg mt-4 text-sm hover:bg-secondary transition">Contact</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark font-heading">Contact Us</h2>
+                <p class="text-gray-600 mt-2">Get in touch with our team for any inquiries</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                            <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                            <textarea rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary"></textarea>
+                        </div>
+                        <button class="bg-primary text-white px-6 py-3 rounded-lg font-semibold hover:bg-secondary transition">Send Message</button>
+                    </form>
+                </div>
+                
+                <div>
+                    <div class="bg-light p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-dark mb-4">Office Information</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium">Main Office</h4>
+                                    <p class="text-gray-600">123 Mount Road, Chennai, Tamil Nadu 600001</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-primary mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium">Phone</h4>
+                                    <p class="text-gray-600">+91 44 1234 5678</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-primary mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium">Email</h4>
+                                    <p class="text-gray-600">info@nammaproperties.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-primary mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium">Business Hours</h4>
+                                    <p class="text-gray-600">Monday-Saturday: 9AM-6PM<br>Sunday: 10AM-2PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 font-heading">நம்ம Properties</h3>
+                    <p class="text-gray-400">Finding your dream home in Tamil Nadu has never been easier with our dedicated team of professionals.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#properties" class="text-gray-400 hover:text-white">Properties</a></li>
+                        <li><a href="#agents" class="text-gray-400 hover:text-white">Agents</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Cities We Serve</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-400">Chennai</li>
+                        <li class="text-gray-400">Coimbatore</li>
+                        <li class="text-gray-400">Madurai</li>
+                        <li class="text-gray-400">Trichy</li>
+                        <li class="text-gray-400">Salem</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for property updates</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg w-full text-dark">
+                        <button class="bg-accent px-4 py-2 rounded-r-lg hover:bg-orange-600"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 நம்ம Properties. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample property data for Tamil Nadu
+        const properties = [
+            {
+                id: 1,
+                title: "Luxury Apartment in Chennai",
+                location: "Chennai, Tamil Nadu",
+                price: "₹85,00,000",
+                beds: 3,
+                baths: 2,
+                sqft: 1850,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
+                liked: false
+            },
+            {
+                id: 2,
+                title: "Villa in Coimbatore",
+                location: "Coimbatore, Tamil Nadu",
+                price: "₹1,20,00,000",
+                beds: 4,
+                baths: 3,
+                sqft: 2450,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1153&q=80",
+                liked: false
+            },
+            {
+                id: 3,
+                title: "Traditional Home in Madurai",
+                location: "Madurai, Tamil Nadu",
+                price: "₹65,00,000",
+                beds: 3,
+                baths: 2.5,
+                sqft: 2100,
+                image: "https://images.unsplash.com/photo-1574362848149-11496d93a7c7?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=784&q=80",
+                liked: false
+            },
+            {
+                id: 4,
+                title: "Beachfront Property in Mahabalipuram",
+                location: "Mahabalipuram, Tamil Nadu",
+                price: "₹2,50,00,000",
+                beds: 5,
+                baths: 4,
+                sqft: 3200,
+                image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
+                liked: false
+            },
+            {
+                id: 5,
+                title: "Modern Apartment in Trichy",
+                location: "Trichy, Tamil Nadu",
+                price: "₹45,00,000",
+                beds: 2,
+                baths: 2,
+                sqft: 1450,
+                image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
+                liked: false
+            },
+            {
+                id: 6,
+                title: "Tea Estate Bungalow in Ooty",
+                location: "Ooty, Tamil Nadu",
+                price: "₹1,80,00,000",
+                beds: 4,
+                baths: 3.5,
+                sqft: 2750,
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80",
+                liked: false
+            }
+        ];
+
+        // Load saved favorites from localStorage
+        function loadFavorites() {
+            const savedFavorites = JSON.parse(localStorage.getItem('favoriteProperties')) || [];
+            properties.forEach(property => {
+                const isFavorite = savedFavorites.includes(property.id);
+                property.liked = isFavorite;
+            });
+        }
+
+        // Save favorites to localStorage
+        function saveFavorites() {
+            const favoriteIds = properties.filter(p => p.liked).map(p => p.id);
+            localStorage.setItem('favoriteProperties', JSON.stringify(favoriteIds));
+        }
+
+        // Render properties
+        function renderProperties() {
+            const container = document.getElementById('properties-container');
+            container.innerHTML = '';
+            
+            properties.forEach(property => {
+                const propertyElement = document.createElement('div');
+                propertyElement.className = 'property-card bg-white rounded-xl shadow-md overflow-hidden';
+                propertyElement.innerHTML = `
+                    <div class="relative">
+                        <img src="${property.image}" alt="${property.title}" class="w-full h-56 object-cover">
+                        <div class="absolute top-4 right-4 heart-icon ${property.liked ? 'active' : ''}" 
+                             onclick="toggleFavorite(${property.id})">
+                            <i class="fas fa-heart text-xl ${property.liked ? 'text-red-500' : 'text-white'}"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-dark">${property.title}</h3>
+                        <p class="text-gray-500 mt-2"><i class="fas fa-map-marker-alt mr-2"></i>${property.location}</p>
+                        <div class="flex justify-between items-center mt-4">
+                            <span class="text-primary font-bold text-xl">${property.price}</span>
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary transition">View Details</button>
+                        </div>
+                        <div class="flex justify-between mt-6 text-gray-500 border-t pt-4">
+                            <div><i class="fas fa-bed mr-2"></i> ${property.beds} Beds</div>
+                            <div><i class="fas fa-bath mr-2"></i> ${property.baths} Baths</div>
+                            <div><i class="fas fa-ruler-combined mr-2"></i> ${property.sqft} sqft</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(propertyElement);
+            });
+        }
+
+        // Toggle favorite status
+        function toggleFavorite(propertyId) {
+            const property = properties.find(p => p.id === propertyId);
+            if (property) {
+                property.liked = !property.liked;
+                saveFavorites();
+                renderProperties();
+            }
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFavorites();
+            renderProperties();
+        });
+    </script>
+</body>
+</html>
